@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espaço Florescer — Beleza & Bem-estar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-bg:#ffd3ea;
+      --pink-strong:#ff4fb1;
+      --pink-deep:#c82f86;
+      --text:#3a2a33; --muted:#6b5b64; --card:#fff6fb;
+      --shadow:0 8px 26px rgba(0,0,0,.08);
+
+      /* tamanhos */
+      --thumb-size:160px;   /* altura das fotos dos serviços */
+      --car-size:260px;     /* ↑ aumentei um pouco o carrossel */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:
+        radial-gradient(1200px 800px at 20% -10%, #ffe2f1 10%, transparent 60%),
+        radial-gradient(1200px 800px at 120% 20%, #ffd9ef 10%, transparent 60%),
+        var(--pink-bg);
+      color:var(--text); text-align:center;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(90deg, #ff5bbd, #b84dff);
+      color:#fff; padding:25px 10px 18px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+    .wrap{ width:min(1140px, 94vw); margin-inline:auto; }
+    .row{ display:flex; align-items:center; gap:16px; padding:6px 0; justify-content:center }
+    .logo{ display:flex; align-items:center; gap:14px; }
+    .logo img{ width:100px; height:100px; object-fit:contain; border-radius:12px; box-shadow: var(--shadow); background:#fff; }
+    .brand h1{ font-size:clamp(18px, 3.4vw, 30px); margin:0 }
+    .brand small{ color:rgba(255,255,255,.92) }
+
+    main{ padding:20px 0 120px }
+
+    /* ===== CARROSSEL QUADRADO, SEM ZOOM ===== */
+    .carousel{
+      width:var(--car-size); height:var(--car-size);
+      margin:16px auto 0; position:relative; overflow:hidden;
+      border-radius:18px; box-shadow:var(--shadow); background:#fff;
+    }
+    .carousel-track{ display:flex; height:100%; transition: transform .6s ease; will-change: transform; }
+    .carousel-track .slide{ height:100%; position:relative; flex:0 0 auto; }
+    .carousel-track .slide img{
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:contain; background:#fff; display:block;
+    }
+    .dotbar{ position:absolute; bottom:8px; left:50%; transform:translateX(-50%); display:flex; gap:6px }
+    .dot{ width:8px; height:8px; border-radius:999px; background:rgba(0,0,0,.15) }
+    .dot.active{ background:var(--pink-strong) }
+
+    h2{ margin:18px 0 8px; font-size:clamp(20px,3vw,28px) }
+    p.lead{ color:var(--muted); margin:0 0 12px }
+
+    .glass{ background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.75); box-shadow:0 10px 30px rgba(184,77,255,.15); backdrop-filter: blur(8px); border-radius:16px }
+    .glow-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px; margin-top:16px }
+    .glow-card{ padding:18px; border-radius:18px; background: radial-gradient(120% 120% at 10% 10%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.78) 40%, rgba(255,255,255,.62) 100%); border:1px solid rgba(200,100,160,.25); box-shadow: 0 20px 50px rgba(184,77,255,.18), inset 0 2px 0 rgba(255,255,255,.9); text-align:left }
+
+    /* ===== SERVIÇOS ===== */
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:18px; margin-top:22px }
+    .card{ background:linear-gradient(180deg,#fff,#ffe9f5); border:1px solid rgba(200,100,160,.28); border-radius:18px; overflow:hidden; box-shadow: 0 18px 40px rgba(200,47,134,.08), inset 0 2px 0 rgba(255,255,255,.85); display:flex; flex-direction:column; text-align:left; position:relative }
+    .card::after{ content:""; position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 80%); transform:translateX(-120%); transition:transform .8s ease }
+    .card:hover::after{ transform:translateX(120%) }
+    .thumb{ height:var(--thumb-size); background:#fff }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block }
+    .title{ font-weight:900; padding:12px 14px 6px }
+    .desc{ color:var(--muted); padding:0 14px 14px; font-size:14px }
+
+    /* ===== BOTÃO CHAMAR (ROSA 3D) — com ícone de CELULAR ===== */
+    .zap{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      z-index:60; display:inline-flex; align-items:center; gap:10px;
+      padding:14px 20px; border-radius:999px; text-decoration:none; font-weight:900;
+      color:#fff;
+      background:linear-gradient(180deg, #ff84c8, #ff3ba9);
+      border:1px solid rgba(255,255,255,.85);
+      box-shadow: 0 16px 36px rgba(255,59,169,.35), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -10px 18px rgba(0,0,0,.18);
+      animation: zapPulse 1.8s infinite;
+    }
+    .zap::before{ content:""; position:absolute; left:3px; right:3px; top:3px; height:50%; border-radius:inherit; background:linear-gradient(to bottom, rgba(255,255,255,.5), rgba(255,255,255,0)); pointer-events:none }
+    @keyframes zapPulse{ 0%,100%{ transform:translateX(-50%) scale(1)} 50%{ transform:translateX(-50%) scale(1.05)} }
+    .icon-phone{ width:22px; height:22px; flex-shrink:0; display:block }
+
+    footer{ margin-top:28px; color:var(--muted); font-size:13px; text-align:center }
+
+    /* ===== SURPRESA ===== */
+    .surprise{ position:fixed; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,220,240,.96)); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; z-index:999; text-align:center; padding:20px }
+    .gift{ width:150px; height:150px; border-radius:24px; background:linear-gradient(180deg,var(--pink-strong),var(--pink-deep)); box-shadow:0 18px 40px rgba(200,47,134,.35); display:flex; align-items:center; justify-content:center; color:white; font-size:64px; cursor:pointer; transition: transform .3s ease; animation: giftPulse 1.4s infinite }
+    .gift:hover{ transform: scale(1.06) rotate(4deg) }
+    @keyframes giftPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    .hidden{ display:none !important }
+  </style>
+</head>
+<body>
+  <!-- SURPRESA -->
+  <div id="surprise" class="surprise" role="dialog" aria-modal="true" aria-label="Surpresa de boas-vindas">
+    <h3>🎁 Parabéns! Você ganhou um super descontão!</h3>
+    <p>Toque no presente para desbloquear as ofertas e ver todos os serviços.</p>
+    <div id="giftBtn" class="gift" title="Abrir"><span>🎁</span></div>
+    <div class="mini" style="color:var(--muted); font-size:12px">Promoção por tempo limitado</div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <div class="logo">
+          <img src="https://i.postimg.cc/RZwQ0Xnn/Imagem-do-Whats-App-de-2025-08-01-s-09-09-31-173348fc.jpg" alt="Logomarca Espaço Florescer" id="logo">
+          <div class="brand">
+            <h1>Espaço Florescer</h1>
+            <small>Cuidados completos para mãos, pés, pele e cabelos</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <!-- ===== CARROSSEL (quadrado, mais lento) ===== -->
+      <section aria-label="Galeria de destaques" class="carousel" id="carousel">
+        <div class="carousel-track" id="track">
+          <div class="slide"><img src="https://i.postimg.cc/j5XrYpTq/cabelo-chocolate-vizcaya-scaled.jpg" alt="Foto 1 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/Z5YpT4ZX/istockphoto-1345345926-612x612.jpg" alt="Foto 2 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/3JqYwZH7/images.jpg" alt="Foto 3 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/j2V39Cpp/cabeleireira-que-seca-o-cabelo-de-sua-cliente-com-um-secador-de-cabelo-e-usa-mascaras-de-protecao-em.avif" alt="Foto 4 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/ZK4Vdk4x/images-1.jpg" alt="Foto 5 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/02zrZjkk/Adobe-Stock-307391809-1024x683.jpg" alt="Foto 6 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/fbRbtRrQ/Metodos-utilizados-no-spa-dos-pes.jpg" alt="Foto 7 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/VLwm0NJZ/graduation-nails-designs-tp-compressed-1.jpg" alt="Foto 8 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/52MY01Jf/ee596c6d-c88788a88ae1839302f6dea7ac9cbf74.jpg" alt="Foto 9 — Espaço Florescer"></div>
+          <div class="slide"><img src="https://i.postimg.cc/gJ5rPb4F/Diferenca-entre-SPA-dos-Pes-e-Plastica-dos-Pes.jpg" alt="Foto 10 — Espaço Florescer"></div>
+        </div>
+        <div class="dotbar" id="dots" aria-hidden="true"></div>
+      </section>
+
+      <!-- ===== SERVIÇOS (mantidos) ===== -->
+      <section id="servicos">
+        <h2>Serviços</h2>
+        <div class="grid">
+          <!-- (seus cards já preenchidos com fotos, mantidos exatamente como estavam) -->
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/zfMM1dmH/images.jpg" alt="Manicure"></div><div class="title">Manicure</div><div class="desc">Corte, cutilagem e acabamento impecável.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/YCCyLcMm/istockphoto-1308841863-612x612.jpg" alt="Pedicure"></div><div class="title">Pedicure</div><div class="desc">Conforto e segurança para os seus pés.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/zfLtpnLz/massagem-nos-pes.jpg" alt="Spa dos pés"></div><div class="title">Spa dos pés</div><div class="desc">Relaxamento, esfoliação e hidratação profunda.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/760BrwMj/esmalte-em-gel-viziata-nails-colecao-macarons-1501-ee088fbda7df98c28216893677136286-1024-1024.jpg" alt="Esmaltação em gel"></div><div class="title">Esmaltação em gel</div><div class="desc">Brilho duradouro e resistência.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/tRdrrRgx/overlay-de-gel-a-melhor-opcao-para-unhas-longas-1024x768.jpg" alt="Banho de gel"></div><div class="title">Banho de gel</div><div class="desc">Reforço e nivelamento para unhas mais fortes.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/CKf7bStd/Foto-2.jpg" alt="Alongamento de unha (fibra, tips, molde F1)"></div><div class="title">Alongamento (fibra, tips, molde F1)</div><div class="desc">Natural e resistente, como você gosta.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/PxWMFKdj/images-1.jpg" alt="Manutenção"></div><div class="title">Manutenção</div><div class="desc">Ajustes periódicos para um acabamento sempre perfeito.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/7L71fXG2/b42dd01a15a6cc06d520867c7395a048.jpg" alt="Blindagem"></div><div class="title">Blindagem</div><div class="desc">Proteção extra e brilho por mais tempo.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/QtJpqtqN/design-de-sobrancelha.jpg" alt="Design de sobrancelha"></div><div class="title">Design de sobrancelha</div><div class="desc">Harmonia facial com técnicas personalizadas.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/KvRM1QC8/images-2.jpg" alt="Epilação (método espanhol)"></div><div class="title">Epilação (método espanhol)</div><div class="desc">Remoção eficaz e delicada.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/RV6WShn3/images-3.jpg" alt="Virilha completa"></div><div class="title">Virilha completa</div><div class="desc">Higiene e precisão para o seu conforto.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/L8k6514s/depilacao-da-regiao-da-virilha.jpg" alt="Pernas, axilas e buço"></div><div class="title">Pernas, axilas e buço</div><div class="desc">Pele macia e toque aveludado.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/zvRqrLP8/09-Desconto-em-Mechas-Californianas-no-Esplendida-Salon-em-Fortaleza-2.jpg" alt="Meia pernas"></div><div class="title">Meia pernas</div><div class="desc">Praticidade para a rotina corrida.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/zXZyf5w0/coloracao-de-cabelo-no-salao-estilo-de-cabelo-assistente-profissional-pinta-o-cabelo-no-salao-concei.avif" alt="Coloração"></div><div class="title">Coloração</div><div class="desc">Cores vibrantes ou naturais com diagnóstico de tom.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/DyTzT6FN/hq720.jpg" alt="Corte"></div><div class="title">Corte</div><div class="desc">Técnicas modernas para valorizar seu estilo.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/Bnv4Swzm/images-4.jpg" alt="Escova"></div><div class="title">Escova</div><div class="desc">Modelagem com brilho e movimento.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/yxBCwf9X/2013020796608.jpg" alt="Hidratação, nutrição e reconstrução"></div><div class="title">Hidratação, nutrição e reconstrução</div><div class="desc">Força, maciez e brilho ao seu cabelo.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/bNyjgBqq/resultado-g-tox02.jpg" alt="Selagem dos fios"></div><div class="title">Selagem dos fios</div><div class="desc">Alinhamento e redução de frizz com proteção.</div></article>
+          <article class="card"><div class="thumb"><img src="https://i.postimg.cc/Xv0LKT08/reducing-pores-and-cleansing-concept-attractive-female-applies-sea-salt-mask-on-face-has-luxurious-f.jpg" alt="e mais..."></div><div class="title">...e mais</div><div class="desc">Consulte serviços adicionais e combos.</div></article>
+        </div>
+      </section>
+
+      <footer>© Espaço Florescer — Todos os direitos reservados</footer>
+    </div>
+  </main>
+
+  <!-- ===== BOTÃO CHAMAR (rosa 3D) com ÍCONE DE CELULAR ===== -->
+  <a class="zap" href="https://wa.me/5527997453716" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <svg class="icon-phone" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#fff" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h10V4H7zm4 13h2a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2z"/>
+    </svg>
+    Chamar no WhatsApp
+  </a>
+
+  <script>
+    // ===== Carrossel (auto-play LENTO + slideshow robusto) =====
+    (function(){
+      const carousel = document.getElementById('carousel');
+      const track = document.getElementById('track');
+      const dotsWrap = document.getElementById('dots');
+      const slides = Array.from(track.children); // DIV.slide
+      const total = slides.length;
+      let index = 0, w = 0, timer = null;
+      const INTERVAL = 6500; // ← mais lento
+
+      // cria bullets
+      dotsWrap.innerHTML = '';
+      slides.forEach((_,i)=>{
+        const b = document.createElement('div');
+        b.className = 'dot' + (i===0?' active':'');
+        b.addEventListener('click', ()=>{ goTo(i); restart(); });
+        dotsWrap.appendChild(b);
+      });
+
+      function setWidths(){
+        w = carousel.clientWidth;                  // largura do quadrado
+        slides.forEach(s=> s.style.width = w+'px');
+        track.style.width = (w*total) + 'px';     // trilho = soma dos slides
+        goTo(index, true);
+      }
+
+      function goTo(i, immediate=false){
+        index = (i+total) % total;
+        const x = -index * w;                     // move por PIXELS (estável)
+        track.style.transitionDuration = immediate ? '0ms' : '600ms';
+        track.style.transform = `translateX(${x}px)`;
+        updateDots();
+      }
+
+      function updateDots(){
+        dotsWrap.querySelectorAll('.dot').forEach((d,di)=> d.classList.toggle('active', di===index));
+      }
+
+      function start(){ timer = setInterval(()=> goTo(index+1), INTERVAL); }
+      function stop(){ if(timer) clearInterval(timer); }
+      function restart(){ stop(); start(); }
+
+      window.addEventListener('resize', ()=>{ setWidths(); });
+      setWidths(); start();
+    })();
+
+    // ===== Surpresa =====
+    (function(){
+      const surprise = document.getElementById('surprise');
+      const giftBtn = document.getElementById('giftBtn');
+      if(giftBtn){
+        giftBtn.addEventListener('click', ()=>{
+          surprise.classList.add('hidden');
+          const serv = document.getElementById('servicos');
+          if(serv){ serv.scrollIntoView({behavior:'smooth'}); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
